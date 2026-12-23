@@ -6,7 +6,7 @@ import { home } from "../data/site.js";
 // 注意：这个组件里几乎一个"内容"都没写死——
 // 标题、副标题、作品文案、座右铭……全部从 site.js 的 home 里读。
 // 想改文案？打开 src/data/site.js 改一行，这个文件一个字都不用动。
-export default function HomePage({ current, onNavigate }) {
+export default function HomeView({ current, onNavigate }) {
   return (
     <AnimatedCardGrid className="dashboard-grid">
       {/* 复用：Nav 和 PageHeading 都和文字实验室共享，只是 PageHeading 的 props 换了内容 */}
