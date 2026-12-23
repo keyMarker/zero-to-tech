@@ -2,7 +2,6 @@
 // 内容照旧从 site.js 的 home 里读——"数据与界面分离"原样保留，site.js 一字未改。
 // 它本身纯展示、不带交互，是个"服务端组件"，顶上不用写 "use client"。
 // 唯一的变化：4.4 那个"打开作品"靠 onNavigate 回调跳页，这里换成 Next 的 <Link>。
-
 import Link from "next/link";
 import Nav from "./Nav.jsx";
 import PageHeading from "./PageHeading.jsx";
@@ -12,13 +11,11 @@ import { home } from "../data/site.js";
 export default function HomeView() {
   return (
     <AnimatedCardGrid className="dashboard-grid">
-      {/* 复用：Nav 和 PageHeading 都和文字实验室共享，只是 PageHeading 的 props 换了内容 */}
       <article className="hero-stage panel-full">
         <Nav />
         <PageHeading title={home.heroTitle} subtitle={home.heroSubtitle} />
       </article>
 
-      {/* 下面这两张卡只在首页用、也不复杂，就直接写在这儿——不必为了拆而拆 */}
       <article className="panel panel-full featured-work-panel card">
         <p className="section-kicker">{home.featuredWork.kicker}</p>
         <p className="featured-title">{home.featuredWork.title}</p>
